@@ -8,6 +8,11 @@ the routine. Nothing here is urgent; nothing here should block a normal task.
 - This is a **React + TypeScript + Vite** app rendering one landing page.
   Source lives in `src/`, shared tokens in `src/styles/tokens.css`, copy in
   `src/data/content.ts`, icons in `public/img/`.
+- Current visual direction: **Royal Scroll** (see `docs/SPEC-ROYAL-SCROLL.md`)
+  — all 7 sections sit inside a centered `.scroll-column` (max-width
+  ~780px, `margin-inline: auto`) in `src/App.tsx`; `Header` and `Footer`
+  stay full-width outside it. Sections rise on scroll as one unroll motion;
+  replaced Phase 10 parallax drift.
 - It is hosted on **Cloudflare Pages**. There **is** a build step: command
   `npm run build`, output directory `dist`. There is no server runtime and no
   deploy config in this repo. `start-server.sh` and `npm run dev` are local
