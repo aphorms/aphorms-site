@@ -134,6 +134,17 @@ a {
   outline-offset: -3px;
 }
 
+/* Royal Scroll: the centered vellum sheet on parchment margins.
+ * Equal left/right edges at every width; content constrains to --reading-max
+ * (~780px) so the page reads like an imperial folio rather than a full-width
+ * band. Flat, no texture — the scroll feel comes from the unroll motion and
+ * section edge rules, not from faux paper. */
+.scroll-column {
+  max-width: var(--reading-max);
+  margin-inline: auto;
+  width: 100%;
+}
+
 /* ---- Scroll reveal ----
  * Sections opt in with a data-reveal attribute; useReveal adds .is-in the
  * first time one enters the viewport. The section's top hairline draws

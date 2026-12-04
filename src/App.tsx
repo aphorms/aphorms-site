@@ -21,7 +21,7 @@ export function App() {
       </a>
       <Header />
       {/* tabIndex={-1} lets the skip link move focus, not just scroll. */}
-      <main id="main" tabIndex={-1}>
+      <main id="main" className="scroll-column" tabIndex={-1}>
         <Hero />
         <Tenets />
         <Pillars />
