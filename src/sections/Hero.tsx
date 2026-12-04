@@ -61,20 +61,14 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title" data-parallax>
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <span
         className="hero__glow hero__glow--plum"
         aria-hidden="true"
-        data-parallax-layer
-        data-speed="0.15"
-        data-clamp="80"
       />
       <span
         className="hero__glow hero__glow--rose"
         aria-hidden="true"
-        data-parallax-layer
-        data-speed="0.10"
-        data-clamp="60"
       />
 
       <div className="hero__motes" aria-hidden="true">
