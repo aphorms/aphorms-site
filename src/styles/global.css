@@ -182,8 +182,8 @@ a {
     opacity: 0;
     transform: translateY(clamp(2.5rem, 5vw, 3.5rem));
     transition:
-      opacity 650ms var(--ease) 150ms,
-      transform 900ms var(--ease-out) 150ms;
+      opacity 650ms var(--ease) 600ms,
+      transform 900ms var(--ease-out) 600ms;
   }
 
   .has-js [data-reveal].is-in > .container {
