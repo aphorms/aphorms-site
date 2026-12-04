@@ -145,6 +145,29 @@ a {
   width: 100%;
 }
 
+/* Royal Scroll: every section is a positioned sheet so the thread motif
+   dot can sit at its top-left corner, beside the imperial-plum hairline. */
+[data-reveal],
+.hero {
+  position: relative;
+}
+
+/* Thread motif — a flat wax-seal dot at the start of each section's top
+   hairline. No shadow, no blur, no gradient: solid plum on parchment,
+   like a seal holding the ruled thread. */
+[data-reveal]::before,
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  pointer-events: none;
+}
+
 /* ---- Scroll reveal ----
  * Sections opt in with a data-reveal attribute; useReveal adds .is-in the
  * first time one enters the viewport. The section's top hairline draws
@@ -163,7 +186,7 @@ a {
  * motion-sensitive visitors never meet a hidden state to begin with. */
 @media (prefers-reduced-motion: no-preference) {
   .has-js [data-reveal] {
-    background-image: linear-gradient(to right, var(--rule), var(--rule));
+    background-image: linear-gradient(to right, var(--primary), var(--primary));
     background-repeat: no-repeat;
     background-position: top left;
     background-size: 0% 1px;
