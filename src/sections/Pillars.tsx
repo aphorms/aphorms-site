@@ -13,10 +13,10 @@ const CHAMBERS = [
 export function Pillars() {
   const [plate, shelves, quill, salon] = PILLARS
   const cards = [
-    { pillar: plate, icon: CHAMBERS[0].icon, width: 17, height: 15, mod: 'pillar--a' },
-    { pillar: shelves, icon: CHAMBERS[1].icon, width: 15, height: 18, mod: 'pillar--b' },
-    { pillar: quill, icon: CHAMBERS[2].icon, width: 15, height: 13, mod: 'pillar--c' },
-    { pillar: salon, icon: CHAMBERS[3].icon, width: 17, height: 17, mod: 'pillar--d' },
+    { pillar: plate, icon: CHAMBERS[0].icon, width: 17, height: 15 },
+    { pillar: shelves, icon: CHAMBERS[1].icon, width: 15, height: 18 },
+    { pillar: quill, icon: CHAMBERS[2].icon, width: 15, height: 13 },
+    { pillar: salon, icon: CHAMBERS[3].icon, width: 17, height: 17 },
   ] as const
 
   return (
@@ -35,16 +35,13 @@ export function Pillars() {
         </header>
 
         <div className="pillars__grid">
-          {cards.map(({ pillar, icon, width, height, mod }) => (
-            <article className={`pillar ${mod}`} key={pillar.chamber}>
+          {cards.map(({ pillar, icon, width, height }) => (
+            <article className="pillar" key={pillar.chamber}>
               <div className="pillar__head">
                 <span className="pillar__icon">
                   <Icon name={icon} width={width} height={height} />
                 </span>
-                <div className="pillar__meta">
-                  <p className="pillar__chamber">{pillar.chamber}</p>
-                  <h3 className="pillar__name">{pillar.title}</h3>
-                </div>
+                <h3 className="pillar__name">{pillar.title}</h3>
               </div>
               <p className="pillar__body">{pillar.body}</p>
             </article>
