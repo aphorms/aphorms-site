@@ -8,12 +8,16 @@ flat clean edges, subtle wax-seal/thread motifs at section edges.
 
 ## 1. Goals
 
-1. **One unifying scroll shell** around all 7 existing sections. No section
-   internals are rewritten — the Hero, Tenets, Pillars, Anatomy, DualRitual,
-   Sandbox and Invitation keep their markup and copy.
-2. **One orchestrated motion moment:** as the visitor scrolls, the scroll
-   sheet unrolls — sections rise into view one at a time along the central
-   axis. Replaces the per-element parallax drift shipped in Phase 10.
+1. **One unifying scroll shell** around all 7 existing sections. The Hero
+   displays the quote, hand-drawn SVG flourish, one-sentence subtitle,
+   signature, and downward scroll cue; Tenets, Pillars, Anatomy, DualRitual,
+   Sandbox, and Invitation retain their markup and structure (with brand copy
+   aligned to **Aphorms**).
+2. **One orchestrated unwrap motion:** as the visitor scrolls, each section
+   draws its top imperial-plum hairline and unwraps via `clip-path` + weighted
+   upward settle (`power3.out`) through GSAP `ScrollTrigger`. Replaces the
+   earlier CSS-only unroll and Phase 10 parallax drift, without any floating pen
+   overlay.
 3. **Flat, clean edges:** equal left/right content edges, no curled-paper
    deckle effects, no fake paper texture, no ornament for ornament's sake.
 4. **Restrained imperial accents:** plum `#26042f` as royal thread/seal,
@@ -22,7 +26,8 @@ flat clean edges, subtle wax-seal/thread motifs at section edges.
 5. **Accessibility preserved:** motion disabled under `prefers-reduced-motion`
    and on touch; content fully visible and static in those cases; all
    existing ARIA/labels/focus rings intact.
-6. **No new dependencies, no backend, no dark mode, no auth.**
+6. **GSAP (`ScrollTrigger`) only** — no other new runtime dependencies, no
+   scroll-jacking (native scroll preserved), no backend, no dark mode, no auth.
 
 ## 2. Non-goals
 
@@ -53,12 +58,16 @@ flat clean edges, subtle wax-seal/thread motifs at section edges.
 
 ## 5. Motion
 
-- **Scroll unroll:** sections rise into view along the central axis as the
-  visitor scrolls down. One orchestrated moment — the page reads as a single
-  sheet unrolling, not a pile of drifting cards.
-- Hero entrance (sweep + parting glows) unchanged; hero exit unchanged.
-- Disabled under `prefers-reduced-motion: reduce` and on touch — all content
-  fully visible, static, nothing hidden behind an animation that did not run.
+- **Hero reveal:** Smooth character typing across the quote, straight
+  left-to-right gold pen underline ending with an ink dot, subtitle, signature,
+  and bottom scroll cue (`Scroll`).
+- **Section gift unwrap:** Each `[data-reveal]` section draws its imperial-plum
+  top hairline and unwraps its `.container` (`clip-path: inset(10% 0% 0% 0%)` →
+  `0%`, `y: 32` → `0`, `duration: 0.95s`, `ease: "power3.out"`) with calm
+  2-tier pacing (`start: "top 82%"`, `once: true`).
+- Disabled under `prefers-reduced-motion: reduce` via `gsap.matchMedia()` —
+  all content fully visible, nothing hidden behind an animation that did not
+  run.
 - Fenced under `.has-js` so no-JS visitors see everything.
 
 ## 6. Accents
@@ -72,7 +81,7 @@ flat clean edges, subtle wax-seal/thread motifs at section edges.
 
 ## 7. Constraints
 
-- Stack: React 19 + TypeScript + Vite; no new dependencies.
+- Stack: React 19 + TypeScript + Vite; `gsap` (`ScrollTrigger`) as the sole animation runtime.
 - Build output `dist/`; Cloudflare Pages build `npm run build`, output `dist`.
 - All assets local; no `figma.com/api` references.
 - `color-scheme: light` only.
