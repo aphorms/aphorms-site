@@ -9,9 +9,9 @@ export function Footer() {
         <div className="site-footer__brand">
           <Insignia size={26} />
           <div>
-            <p className="site-footer__wordmark">Aphorm</p>
+            <p className="site-footer__wordmark">Aphorms</p>
             <p className="site-footer__tagline">
-              Every thought needs a plate to be tasted.
+              Every thought deserves a plate to be tasted.
             </p>
           </div>
         </div>

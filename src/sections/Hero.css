@@ -2,37 +2,28 @@
 /* Section 1 — Hero                                                    */
 /*                                                                     */
 /* Two layers of motion live here and they must never touch:           */
-/*   1. ARRIVAL  — plays once on load. Animates the inner wrappers     */
-/*      (.hero__line, .hero__signature-inner) plus the glow's          */
-/*      independent scale/opacity/translate properties.                */
-/*   2. EXIT     — tracks scroll via --hero-progress. Animates the     */
-/*      OUTER elements' opacity and transform.                         */
-/* A CSS animation with fill-mode beats a normal declaration, so if    */
-/* both layers animated the same property on the same element the      */
-/* arrival would silently kill the exit. They are kept on separate      */
-/* elements, or on separate independent properties, for exactly this   */
-/* reason.                                                             */
+/*   1. ARRIVAL  — plays once on load via GSAP on inner wrappers       */
+/*      (.hero__line, .hero__flourish-path, .hero__subtitle-inner,     */
+/*       .hero__signature-inner, .hero__scroll-stem-path).             */
+/*   2. EXIT     — tracks scroll via --hero-progress on the OUTER      */
+/*      wrappers (.hero__title, .hero__flourish, .hero__subtitle,      */
+/*       .hero__signature, .hero__scroll-cue) + glow depth lag.        */
 /* ------------------------------------------------------------------ */
 
 .hero {
   position: relative;
   overflow: hidden;
   background: var(--surface);
-  display: grid;
-  grid-template-columns: 1fr;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   min-height: calc(100vh - 5.75rem);
   min-height: calc(100svh - 5.75rem);
-  padding-block: clamp(6rem, 18vh, 11rem);
+  padding-block: clamp(2.5rem, 6vh, 4.5rem) clamp(1.5rem, 3.5vh, 2.5rem);
 }
 
-/* ---- Ambient glows ----
- * The box carries position and the scroll-exit transform. Colour, blur
- * and the arrival's bloom/drift live here too, but on the independent
- * scale / opacity / translate properties so they compose with — never
- * compete with — that transform.
- */
-
+/* ---- Ambient glows ---- */
 .hero__glow {
   position: absolute;
   border-radius: 50%;
@@ -63,11 +54,7 @@
   filter: blur(40px);
 }
 
-/* ---- Motes ----
- * Dust turning in the light. Decorative only, so aria-hidden in the
- * markup; fixed positions so the field is identical on every reload.
- */
-
+/* ---- Motes ---- */
 .hero__motes {
   position: absolute;
   inset: 0;
@@ -87,14 +74,19 @@
   opacity: 0.5;
 }
 
+.hero__reveal {
+  position: relative;
+  width: 100%;
+  margin-block: auto;
+  z-index: 2;
+}
+
 .hero__inner {
   position: relative;
-  z-index: 1;
   text-align: center;
 }
 
 /* ---- The line ---- */
-
 .hero__title {
   max-width: 940px;
   margin: 0 auto;
@@ -102,11 +94,32 @@
   font-weight: 400;
 }
 
-/* Each line is its own block so the arrival can be staggered and the
- * break is composed rather than accidental. It still wraps on its own
- * below desktop, so nothing overflows at 390px. */
 .hero__line {
   display: block;
+}
+
+.hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero__char {
+  display: inline-block;
+}
+
+.hero__caret {
+  display: none;
+  width: 1.5px;
+  height: 0.78em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .hero__caret {
+    display: inline-block;
+  }
 }
 
 .hero__title em {
@@ -114,89 +127,182 @@
   font-weight: 400;
 }
 
-/* The gold rule under "plate to be tasted".
- * A gradient background rather than text-decoration, because a
- * background can be drawn left to right — the same gesture as the
- * hairline at each section edge, so the page speaks one vernacular. */
-
 .hero__title-accent {
-  --rule-thickness: 3px;
   color: var(--gold);
-  background-image: linear-gradient(to right, var(--gold-light), var(--gold));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% var(--rule-thickness);
-  padding-bottom: 0.08em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
+/* ---- Hand-drawn SVG ink flourish ---- */
+.hero__flourish {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(0.625rem, 1.8vh, 1rem);
+}
+
+.hero__flourish-svg {
+  width: min(20rem, 72vw);
+  height: auto;
+  overflow: visible;
+}
+
+.hero__flourish-path {
+  stroke: var(--gold);
+  stroke-width: 1.75;
+}
+
+.hero__flourish-dot {
+  fill: var(--primary);
+}
+
+/* ---- Plain-language subtitle ---- */
+.hero__subtitle {
+  max-width: 34rem;
+  margin-inline: auto;
+  margin-top: clamp(1rem, 2.4vh, 1.5rem);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, var(--text-body-lg));
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.hero__subtitle-inner {
+  display: block;
+}
+
+/* ---- Signature ---- */
 .hero__signature {
   max-width: 940px;
   margin-inline: auto;
-  margin-top: clamp(1.25rem, 3vh, 2rem);
+  margin-top: clamp(0.875rem, 2vh, 1.375rem);
   font-family: var(--font-body);
   font-style: italic;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: 1.5;
   letter-spacing: 0.02em;
-  color: var(--body);
+  color: var(--outline);
 }
 
 /* The inner wrapper exists so the arrival has its own element to
  * animate while the outer one keeps tracking the scroll. */
 .hero__signature-inner {
-  display: block;
+  display: inline-block;
 }
 
-/* ==================================================================
- * ARRIVAL — the hero enters on load.
- *
- * The glows do not fade in, they **part**: the dark half rises, the warm
- * half falls, so the opening reads as light opening behind the line rather
- * than as a layer becoming visible. The headline rises in from below, the
- * byline follows, and at 1.15s the gold rule draws itself left to right
- * under *plate to be tasted* — the same gesture as each section's hairline,
- * so the page speaks one vernacular. Then the glows drift on a ~30s
- * alternate loop and ten motes turn in the light, so the frame keeps
- * breathing instead of going dead the moment the entrance finishes.
- *
- * The glows are deliberately NOT inside .hero__reveal: a clip-path clips
- * its own children, so nested they would be cut by the sweep and by their
- * own scale, which is not the same light. Siblings instead.
- *
- * Both layers are fenced twice: .has-js (set by main.tsx) so a page with
- * no scripting shows everything, and prefers-reduced-motion: no-preference
- * so motion-sensitive visitors never meet a hidden state to begin with.
- * ================================================================== */
+.hero__signature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  color: var(--outline);
+  text-decoration: none;
+  background-image: linear-gradient(var(--gold-light), var(--gold-light));
+  background-repeat: no-repeat;
+  background-position: 0 78%;
+  background-size: 0% 1px;
+  transition:
+    color var(--duration) var(--ease),
+    background-size var(--duration) var(--ease);
+}
 
-/* Everything the sweep reveals. This is the element held back at load.
- * Plain block layout: .hero is a grid with a single 1fr column, so this
- * spans it exactly as its children did before the wrapper existed — the
- * title still caps itself at 940px rather than shrinking to the width of
- * its longest line. */
-.hero__reveal {
+.hero__signature-link:hover,
+.hero__signature-link:focus-visible {
+  color: var(--gold);
+  background-size: 100% 1px;
+}
+
+.hero__signature-arrow {
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.hero__signature-link:hover .hero__signature-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---- Scroll cue ---- */
+.hero__scroll-cue {
   position: relative;
-  width: 100%;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  padding: 0.375rem 0.875rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--outline);
+  transition: color var(--duration) var(--ease);
 }
 
-/* A curtain pulled downward: the headline's own top edge. */
-@keyframes hero-sweep {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 0 90% 0);
+.hero__scroll-cue:hover,
+.hero__scroll-cue:focus-visible {
+  color: var(--gold);
+}
+
+.hero__scroll-stem {
+  display: block;
+  overflow: visible;
+}
+
+.hero__scroll-stem-path {
+  stroke: var(--gold);
+  stroke-width: 1.25;
+  opacity: 0.7;
+}
+
+.hero__scroll-drop {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero__scroll-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .hero__glow--plum {
+    animation:
+      hero-part-plum 1.6s var(--ease-out) both,
+      hero-drift-plum 34s ease-in-out 1.8s infinite alternate;
   }
-  45% {
-    opacity: 1;
-    clip-path: inset(0 0 30% 0);
+
+  .has-js .hero__glow--rose {
+    animation:
+      hero-part-rose 1.6s var(--ease-out) 0.1s both,
+      hero-drift-rose 28s ease-in-out 2s infinite alternate;
   }
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
+
+  .has-js .hero__mote {
+    animation: hero-mote var(--mote-duration) ease-in-out var(--mote-delay)
+      infinite alternate;
+  }
+
+  /* -- EXIT (outer elements only) -- */
+  .has-js .hero__title,
+  .has-js .hero__flourish,
+  .has-js .hero__subtitle,
+  .has-js .hero__signature,
+  .has-js .hero__scroll-cue {
+    opacity: calc(1 - var(--hero-progress));
+    transform: translateY(calc(var(--hero-progress) * -48px));
+  }
+
+  .has-js .hero__glow--plum {
+    transform: translateX(-50%) translateY(calc(var(--hero-progress) * 160px));
+  }
+
+  .has-js .hero__glow--rose {
+    transform: translateY(calc(var(--hero-progress) * 80px));
   }
 }
 
-/* The two halves of the light parting — not a fade. */
 @keyframes hero-part-plum {
   from {
     translate: 0 13%;
@@ -223,78 +329,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* -- ARRIVAL -- */
-
-  .has-js .hero__reveal {
-    opacity: 0;
-    clip-path: inset(0 0 90% 0);
-    animation: hero-sweep 1.5s var(--ease-out) 0.2s forwards;
-  }
-
-  .has-js .hero__glow--plum {
-    animation:
-      hero-part-plum 1.6s var(--ease-out) both,
-      hero-drift-plum 34s ease-in-out 1.8s infinite alternate;
-  }
-
-  .has-js .hero__glow--rose {
-    animation:
-      hero-part-rose 1.6s var(--ease-out) 0.1s both,
-      hero-drift-rose 28s ease-in-out 2s infinite alternate;
-  }
-
-  .has-js .hero__line {
-    animation: hero-rise 0.9s var(--ease-out) both;
-  }
-
-  /* Deliberately later than before: the sweep is still uncovering the
-   * headline at 0.45s, so the lines must not arrive ahead of the light. */
-  .has-js .hero__line--first {
-    animation-delay: 0.45s;
-  }
-
-  .has-js .hero__line--second {
-    animation-delay: 0.65s;
-  }
-
-  .has-js .hero__signature-inner {
-    animation: hero-rise 0.7s var(--ease-out) 0.95s both;
-  }
-
-  .has-js .hero__motes {
-    animation: hero-rise 1.2s var(--ease-out) 1.3s both;
-  }
-
-  .has-js .hero__title-accent {
-    animation: hero-rule 0.8s var(--ease-out) 1.15s both;
-  }
-
-  .has-js .hero__mote {
-    animation: hero-mote var(--mote-duration) ease-in-out var(--mote-delay)
-      infinite alternate;
-  }
-
-  /* -- EXIT -- */
-
-  .has-js .hero__title,
-  .has-js .hero__signature {
-    opacity: calc(1 - var(--hero-progress));
-    transform: translateY(calc(var(--hero-progress) * -48px));
-  }
-
-  .has-js .hero__glow--plum {
-    transform: translateX(-50%) translateY(calc(var(--hero-progress) * 160px));
-  }
-
-  .has-js .hero__glow--rose {
-    transform: translateY(calc(var(--hero-progress) * 80px));
-  }
-}
-
-/* Ambient drift — the slow loop that runs after the entrance, so the
- * frame keeps breathing instead of settling dead. */
-
 @keyframes hero-drift-plum {
   from {
     translate: 0 0;
@@ -313,26 +347,6 @@
   }
 }
 
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hero-rule {
-  from {
-    background-size: 0% var(--rule-thickness);
-  }
-  to {
-    background-size: 100% var(--rule-thickness);
-  }
-}
-
 @keyframes hero-mote {
   from {
     opacity: 0.18;
@@ -346,15 +360,16 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding-block: 4.5rem 5.5rem;
+    min-height: calc(100svh - 5.25rem);
+    padding-block: 2rem 1.25rem;
   }
 
   .hero__glow--rose {
     display: none;
   }
 
-  /* The rule is proportionate to the type, so it thins with it. */
-  .hero__title-accent {
-    --rule-thickness: 2px;
+  .hero__subtitle {
+    font-size: 1rem;
+    line-height: 1.55;
   }
 }

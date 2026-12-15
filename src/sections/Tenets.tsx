@@ -4,19 +4,18 @@ import './Tenets.css'
 
 export function Tenets() {
   return (
-    <section className="tenets" id="tenets" aria-labelledby="tenets-title" data-reveal data-parallax>
+    <section className="tenets" id="tenets" aria-labelledby="tenets-title" data-reveal>
       <Container className="tenets__inner">
         <header className="tenets__head">
           <p className="tenets__label">
             <Icon name="icon-tenet-label" width={17} height={17} />
-            Canon &amp; Creed
+            Core Principles
           </p>
           <h2 className="tenets__title" id="tenets-title">
-            The Five Royal Tenets of the Sanctuary
+            Five Quiet Commitments
           </h2>
           <p className="tenets__sub">
-            In an era where thought is strip-mined for engagement, Aphorm restores the
-            sovereignty of the solitary mind.
+            In a web built for clicks, Aphorms gives your thinking room to stay honest.
           </p>
         </header>
 
@@ -33,11 +32,10 @@ export function Tenets() {
                 <h3 className="tenet__name">{tenet.title}</h3>
                 <p className="tenet__body">{tenet.body}</p>
               </div>
-              <p className="tenet__footer">{tenet.footer}</p>
             </article>
           ))}
 
-          <article className="tenet tenet--peace" data-parallax-layer data-speed="0.08" data-clamp="30">
+          <article className="tenet tenet--peace">
             <div className="tenet__top">
               <div className="tenet__head-row">
                 <span className="tenet__numeral tenet__numeral--pale" aria-hidden="true">
@@ -47,13 +45,6 @@ export function Tenets() {
               </div>
               <h3 className="tenet__name tenet__name--dark">{PEACE_TENET.title}</h3>
               <p className="tenet__body tenet__body--dark">{PEACE_TENET.body}</p>
-            </div>
-            <div className="tenet__footer tenet__footer--split">
-              <span className="tenet__seal">
-                <Icon name="icon-royal-seal" width={18} height={18} />
-                {PEACE_TENET.seal}
-              </span>
-              <span>{PEACE_TENET.footer}</span>
             </div>
           </article>
         </div>

@@ -2,14 +2,14 @@ import { Container, Icon } from '../components/ui'
 import './DualRitual.css'
 
 const READER_BULLETS = [
-  'Zero banner distractions, sidebars, or unsolicited recommendation carousels.',
-  'Aphorisms presented in slow rhythm, encouraging deep intellectual digestion.',
+  'Zero ads, sidebars, or distracting recommendation carousels.',
+  'Calm spacing that lets you read one short thought at a time.',
 ]
 
 const WRITER_BULLETS = [
-  'Controls automatically fade into vellum upon keystroke entry.',
-  'Ephemeral keyboard-driven tagging for instant categorization without friction.',
-  'Distraction-free typewriter scrolling that holds your active sentence centered.',
+  'Menus fade away as soon as you start typing.',
+  'Simple topic tags without breaking your flow.',
+  'Ask the AI companion to challenge or sharpen an idea whenever you want.',
 ]
 
 function Bullets({ items }: { items: string[] }) {
@@ -27,69 +27,38 @@ function Bullets({ items }: { items: string[] }) {
 
 export function DualRitual() {
   return (
-    <section className="ritual" id="ritual" aria-labelledby="ritual-title" data-reveal data-parallax>
+    <section className="ritual" id="ritual" aria-labelledby="ritual-title" data-reveal>
       <Container className="ritual__inner">
         <header className="ritual__head">
-          <p className="ritual__label">The Dual Ritual</p>
+          <p className="ritual__label">Reading &amp; Writing</p>
           <h2 className="ritual__title" id="ritual-title">
-            Reading Cadence &amp; Writing Sanctuary
+            Built for Quiet Focus
           </h2>
           <p className="ritual__sub">
-            Crafted with equal reverence for both the stillness of reading and the uninhibited
-            flow of authorial creation.
+            Whether you are reading someone else’s thought or capturing your own.
           </p>
         </header>
 
         <div className="ritual__grid">
-          {/* Reader */}
-          <article className="ritual-card" data-parallax-layer data-speed="0.06" data-clamp="25">
+          <article className="ritual-card">
             <header className="ritual-card__head">
               <p className="ritual-card__label">
                 <Icon name="icon-reader" width={20} height={16} />
-                The Reading Cadence
+                Reading
               </p>
-              <span className="ritual-card__chip">Golden Ratio Rhythm</span>
+              <span className="ritual-card__chip">Unhurried</span>
             </header>
-
-            <div className="ritual-frame">
-              <p className="ritual-frame__eyebrow">Cadence Study</p>
-              <blockquote className="ritual-frame__quote">
-                “To read an aphorism is not to receive an answer, but to be handed a magnifying
-                glass turned toward one’s own quiet interior.”
-              </blockquote>
-              <p className="ritual-frame__meta">
-                <span>Font: Newsreader 19px</span>
-                <span className="ritual-frame__sep" aria-hidden="true">
-                  •
-                </span>
-                <span>Measure: 65 Characters</span>
-              </p>
-            </div>
-
             <Bullets items={READER_BULLETS} />
           </article>
 
-          {/* Writer */}
-          <article className="ritual-card" data-parallax-layer data-speed="0.06" data-clamp="25">
+          <article className="ritual-card">
             <header className="ritual-card__head">
               <p className="ritual-card__label">
                 <Icon name="icon-writer" width={18} height={18} />
-                The Writing Ritual
+                Writing
               </p>
-              <span className="ritual-card__chip">Sanctuary Mode</span>
+              <span className="ritual-card__chip">Distraction-Free</span>
             </header>
-
-            <div className="ritual-frame">
-              <p className="ritual-frame__status">
-                <span>Focus Quill Active</span>
-                <span className="ritual-frame__steady">
-                  <span className="ritual-frame__dot" aria-hidden="true" />
-                  Ink Steady
-                </span>
-              </p>
-              <p className="ritual-frame__prompt">Write until the thought resolves...</p>
-            </div>
-
             <Bullets items={WRITER_BULLETS} />
           </article>
         </div>

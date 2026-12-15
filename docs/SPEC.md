@@ -33,28 +33,28 @@
 - **No build-time SEO/SSG framework** (no Next.js). Client-rendered SPA.
 - **No dark mode.** The Figma file is light-only; DESIGN.md mentions a
   nocturnal palette that is not in the design. Out of scope.
-- **One scroll effect, and one entrance — and no more.** Autonomous motion
-  exists in exactly two places. The page's response to input is a third
-  kind of movement, but it only ever moves because the visitor moved first.
+- **One scroll-driven motion vernacular, restrained throughout.**
+  Autonomous or scroll-driven motion exists in three coordinated places, with
+  micro-interactions kept crisp at `180ms` (`--duration`):
 
-  1. **On load, the hero arrives.** The two ambient glows bloom; the
-     headline rises and fades in on two beats, one line after the other;
-     the byline follows; then a gold rule draws itself left to right under
-     *plate to be tasted* — the same gesture as the section hairline, so the
-     page speaks one vernacular. After it settles the glows drift slowly and
-     ten motes turn in the light, so the opening frame keeps breathing
-     instead of going dead.
-  2. **On scroll, the hero exits** over the first 60vh; each section then
-     draws a hairline at its top edge and brings its heading in.
+  1. **On load, the hero arrives.** The two ambient glows bloom and drift; the
+     headline types in smoothly character-by-character; a straight horizontal
+     gold pen line draws left to right beneath the quote and ends with an ink
+     dot while the plain-language subtitle and `- Lucifer516-sudoer` signature
+     settle beneath it; then a vertical ink stem continues down into the quiet
+     `"Scroll"` cue at the bottom of the hero.
+  2. **On scroll, sections unwrap smoothly.** The hero exits over the first
+     60vh (`--hero-progress`). Each `[data-reveal]` section draws its top
+     imperial-plum hairline and unwraps smoothly via GSAP `ScrollTrigger`
+     (`clip-path: inset(10% 0% 0% 0%)` → `0%`, `y: 32` → `0`, `duration: 0.95s`,
+     `ease: "power3.out"`) with composed 2-tier pacing.
   3. **On interaction, the page answers.** Header and footer links draw
-     their gold underline left to right; both CTAs step up 1px on hover and
-     press to 0.985 on click; the header mark lifts. Keyboard focus draws
-     the same underline as the pointer. This is feedback, never ambient —
-     it cannot run unattended.
+     their gold underline left to right; CTAs step up 1px on hover and press
+     to 0.985 on click; the header mark lifts.
 
-  Cards, body copy and plates do not animate. Motion is fenced behind
-  `.has-js` and `prefers-reduced-motion: no-preference`, and no animation
-  library is used (§4.2). See `DECISIONS.md`.
+  Cards and individual tiles do not bounce or stagger chaotically. Motion is
+  fenced behind `.has-js` and `prefers-reduced-motion: no-preference`, using
+  GSAP (`ScrollTrigger`) as the sole animation dependency. See `DECISIONS.md`.
 
 ## 3. Users
 
@@ -80,8 +80,8 @@
 - React 18+, TypeScript strict, Vite. **No Tailwind** — the Figma output is
   Tailwind reference code and must be converted to plain CSS with custom
   properties (explicit instruction from the Figma MCP response).
-- No unnecessary dependencies. No component library, no CSS framework, no
-  animation library.
+- No unnecessary dependencies. No component library, no CSS framework.
+  GSAP (`gsap` with `ScrollTrigger`) is the sole permitted animation runtime.
 - Fonts: Playfair Display, Newsreader, Inter — **must be loaded**; no webfonts
   are loaded anywhere in the repo today. Roman numerals fall back to
   Liberation Serif Italic.
@@ -167,7 +167,7 @@ Seven sections, alternating `#fbf9f5` / `#f5f3ef`, with S7 dark `#26042f`.
 
 | # | Section | Purpose |
 |---|---|---|
-| 1 | Hero | **The line, and only the line** — one centred H1 over the ambient glows. The ribbon, subtitle, CTAs, plate card, marginalia note and stamp described in the original Figma composition were removed on the owner's instruction (see `DECISIONS.md`); this row supersedes §6 for section 1. |
+| 1 | Hero | Centred H1 (*"Every thought deserves a plate to be tasted."*), hand-drawn SVG ink flourish, one-sentence plain-language subtitle, `- Lucifer516-sudoer` signature, and downward `"Scroll"` cue over the ambient glows. |
 | 2 | The Five Royal Tenets | Manifesto grid — Authenticity, Elegance, Understated Regality, Freedom, **Peace** (dark card spanning 2 cols) |
 | 3 | The Four Pillars | Bento grid — Private Thought Plate, Living Bookshelves, Distraction-Free Quill, **Public Salon** |
 | 4 | Anatomy of a Thought Plate | Three features + annotated plate specimen |

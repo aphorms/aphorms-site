@@ -2,9 +2,11 @@
 
 Website for **Aphorm** — React + TypeScript + Vite. One landing page, no backend.
 
+Current visual direction: **Royal Scroll** (`docs/SPEC-ROYAL-SCROLL.md`) — all 7 sections sit inside a centered `.scroll-column` (max-width ~780px, `margin-inline: auto`) in `src/App.tsx`; `Header` and `Footer` stay full-width outside it. Sections rise on scroll as one unroll motion (Phase 10 parallax drift removed). Work branch: `feat/royal-scroll` (no push unless asked).
+
 ## Files
 - `index.html` — Vite entry point (loads Google Fonts, `#root`, `/src/main.tsx`).
-- `src/App.tsx` — page composition: `<Header/>`, seven `<section>`s, `<Footer/>`.
+- `src/App.tsx` — page composition: `<Header/>`, `<main className="scroll-column">` wrapping seven `<section>`s, `<Footer/>`.
 - `src/main.tsx` — `createRoot`, imports tokens + global CSS.
 - `src/sections/*` — one `.tsx` + one `.css` per landing-page section
   (Header, Hero, Tenets, Pillars, Anatomy, DualRitual, Sandbox, Invitation, Footer).

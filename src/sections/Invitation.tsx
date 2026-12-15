@@ -3,13 +3,7 @@ import type { FormEvent } from 'react'
 import { Container, Icon, Insignia } from '../components/ui'
 import './Invitation.css'
 
-const GUARANTEES = [
-  { icon: 'icon-guarantee-sealed', label: 'Cryptographically Sealed' },
-  { icon: 'icon-guarantee-zero-algo', label: 'Zero Algorithms' },
-  { icon: 'icon-guarantee-offline', label: 'Offline & Synced' },
-] as const
-
-/** Section 7 — Grand Invitation & Seal of Access (the only dark band). */
+/** Section 7 — Grand Invitation (the only dark band). */
 export function Invitation() {
   const emailId = useId()
   const [email, setEmail] = useState('')
@@ -21,7 +15,7 @@ export function Invitation() {
     const trimmed = email.trim()
 
     if (!trimmed) {
-      setMessage('Enter an address to reserve your vault.')
+      setMessage('Enter an email address for early access.')
       setIsError(true)
       return
     }
@@ -32,32 +26,24 @@ export function Invitation() {
       return
     }
 
-    setMessage('Your private vault is reserved. Watch for the seal.')
+    setMessage('Recorded in this preview. Early access opens soon at aphorms.casa.')
     setIsError(false)
   }
 
   return (
-    <section className="invite" id="invitation" aria-labelledby="invite-title" data-reveal data-parallax>
-      <span
-        className="invite__halo"
-        aria-hidden="true"
-        data-parallax-layer
-        data-speed="0.12"
-        data-clamp="50"
-      />
+    <section className="invite" id="invitation" aria-labelledby="invite-title" data-reveal>
+      <span className="invite__halo" aria-hidden="true" />
 
       <Container className="invite__inner">
-        <span className="invite__emblem" aria-hidden="true">
-          <Insignia size={40} variant="gold" />
-        </span>
+        <Insignia size={36} variant="gold" />
 
         <h2 className="invite__title" id="invite-title">
-          Claim your private bookshelf in the library.
+          Ready for a calmer place to think?
         </h2>
 
         <p className="invite__sub">
-          Begin transcribing your ephemeral reflections into enduring thought plates. Enter
-          your correspondence to reserve your private vault at aphorms.casa.
+          Leave your address for early access to private notes, thoughtful AI dialogue,
+          and unhurried sharing.
         </p>
 
         <form className="invite__form" onSubmit={handleSubmit} noValidate>
@@ -70,7 +56,7 @@ export function Invitation() {
             type="email"
             inputMode="email"
             autoComplete="email"
-            placeholder="your.intellect@domain.com"
+            placeholder="you@domain.com"
             value={email}
             onChange={(event) => {
               setEmail(event.target.value)
@@ -81,8 +67,8 @@ export function Invitation() {
             aria-invalid={isError}
           />
           <button className="invite__cta" type="submit">
-            <Icon name="icon-affix-seal" width={16} height={15} />
-            Affix Seal
+            <Icon name="icon-affix-seal" width={15} height={14} />
+            Notify Me
           </button>
         </form>
 
@@ -94,15 +80,6 @@ export function Invitation() {
         >
           {message}
         </p>
-
-        <ul className="invite__guarantees">
-          {GUARANTEES.map((item) => (
-            <li key={item.label}>
-              <Icon name={item.icon} width={13} height={13} />
-              {item.label}
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   )

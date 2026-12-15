@@ -8,8 +8,8 @@ const DEFAULT_BODY =
 
 /**
  * Section 6 — Interactive Taste Test.
- * The only live widget on the page: typing updates the plate draft,
- * and affixing the seal gives explicit save feedback.
+ * The only live widget on the page: typing updates the note draft,
+ * and saving gives explicit local preview feedback.
  */
 export function Sandbox() {
   const titleId = useId()
@@ -18,7 +18,7 @@ export function Sandbox() {
   const [title, setTitle] = useState(DEFAULT_TITLE)
   const [body, setBody] = useState(DEFAULT_BODY)
   const [sealed, setSealed] = useState(false)
-  /* SPEC §7: affixing increments the draft plate number rather than reusing one. */
+  /* SPEC §7: saving increments the draft note number rather than reusing one. */
   const [plateNo, setPlateNo] = useState(408)
 
   const handleTitle = (value: string) => {
@@ -37,26 +37,25 @@ export function Sandbox() {
   }
 
   return (
-    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title" data-reveal data-parallax>
+    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title" data-reveal>
       <Container className="sandbox__inner">
         <header className="sandbox__head">
-          <p className="sandbox__label">Interactive Trial</p>
+          <p className="sandbox__label">Try It Now</p>
           <h2 className="sandbox__title" id="sandbox-title">
-            Taste a Thought Right Now
+            Write a Short Thought
           </h2>
           <p className="sandbox__sub">
-            Inscribe an unfiltered observation into the sandbox below. Watch it set onto an
-            illuminated parchment plate.
+            Type an idea below to preview how a private note feels on the page.
           </p>
         </header>
 
-        <div className="sandbox-card" data-parallax-layer data-speed="0.05" data-clamp="20">
+        <div className="sandbox-card">
           <div className="sandbox-card__head">
             <p className="sandbox-card__status">
               <span className="sandbox-card__dot" aria-hidden="true" />
-              Live Inscription Plate
+              Live Note Preview
             </p>
-            <p className="sandbox-card__engine">aphorms.casa Vellum Engine</p>
+            <p className="sandbox-card__engine">aphorms.casa</p>
           </div>
 
           <div className="sandbox-card__fields">
@@ -91,21 +90,21 @@ export function Sandbox() {
 
           <div className="sandbox-deck">
             <div className="sandbox-deck__meta">
-              <span className="sandbox-deck__chip">ephemera</span>
+              <span className="sandbox-deck__chip">Personal Note</span>
               <span className="sandbox-deck__folio">
-                Plate № {sealed ? plateNo : 'Draft'}
+                {sealed ? `Saved as Note #${plateNo}` : 'Draft • Private to you'}
               </span>
             </div>
 
             <button className="sandbox-deck__cta" type="button" onClick={handleAffix}>
               <Icon name="icon-stamp" width={15} height={14} />
-              {sealed ? 'Sealed' : 'Affix Seal & Taste'}
+              {sealed ? 'Saved' : 'Save Note'}
             </button>
           </div>
 
           <p className="sandbox-card__feedback" role="status" aria-live="polite">
             {sealed
-              ? 'Sealed into the private ledger. Edit any field to open the draft again.'
+              ? 'Saved privately in this preview. Edit any field to continue drafting.'
               : ''}
           </p>
         </div>
