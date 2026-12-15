@@ -135,7 +135,7 @@ export function Icon({ name, width, height, className = '' }: IconProps) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Insignia — the Aphorm brand mark, "The Ruled A"                     */
+/* Insignia — the Aphorms brand mark, "The Ruled A"                    */
 /*                                                                     */
 /* A flat lettermark with no container of its own, so it needs no       */
 /* background or rounding. Two files because it must invert on the      */
@@ -155,7 +155,7 @@ export function Insignia({
     <img
       className={`insignia${className ? ` ${className}` : ''}`}
       src={variant === 'gold' ? '/assets/aphorm-mark-gold.svg' : '/assets/aphorm-mark.svg'}
-      alt="Aphorm"
+      alt="Aphorms"
       width={size}
       height={size}
     />

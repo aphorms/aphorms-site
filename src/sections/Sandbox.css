@@ -152,7 +152,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1rem 1.125rem;
   background: var(--overlay-50);
   border-radius: var(--radius-md);
 }
@@ -172,27 +172,26 @@
   font-size: var(--text-eyebrow);
   line-height: var(--leading-eyebrow);
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--primary);
 }
 
 .sandbox-deck__folio {
   font-family: var(--font-ui);
-  font-size: var(--text-eyebrow);
-  line-height: var(--leading-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--outline);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  font-weight: 500;
+  color: var(--body);
 }
 
 .sandbox-deck__cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  /* 0.875rem block padding → 46px tall, clears the SPEC §8 44px floor. */
-  padding: 0.875rem 1.25rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
   border: 0;
   background: var(--primary-container);
   border-radius: var(--radius-sm);

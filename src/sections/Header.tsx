@@ -13,7 +13,7 @@ export function Header() {
       <Container className="site-header__inner">
         <a className="site-header__brand" href="#top">
           <Insignia size={30} />
-          <span className="site-header__wordmark">Aphorm</span>
+          <span className="site-header__wordmark">Aphorms</span>
         </a>
 
         <nav className="site-header__nav" aria-label="Primary">

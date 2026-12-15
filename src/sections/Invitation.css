@@ -1,4 +1,4 @@
-/* Section 7 — Grand Invitation & Seal of Access */
+/* Section 7 — Grand Invitation (the only dark band) */
 
 .invite {
   position: relative;
@@ -22,26 +22,16 @@
 
 .invite__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.invite__emblem {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  background: var(--primary-container);
-  border-radius: var(--radius-lg);
-}
-
 .invite__title {
-  max-width: 20ch;
-  margin-top: 2rem;
+  max-width: 18ch;
+  margin-top: 1.5rem;
   font-size: var(--text-h2-lg);
   line-height: var(--leading-h2-lg);
   letter-spacing: var(--tracking-h2-lg);
@@ -50,10 +40,9 @@
 }
 
 .invite__sub {
-  max-width: 36rem;
-  margin-top: 1.5rem;
+  max-width: 34rem;
+  margin-top: 1rem;
   font-family: var(--font-body);
-  font-style: italic;
   font-size: var(--text-body-lg);
   line-height: var(--leading-body-lg);
   color: var(--ink-on-dark);
@@ -63,23 +52,28 @@
 .invite__form {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: flex-end;
+  gap: 1rem;
   width: 100%;
-  max-width: 448px;
-  margin-top: 2.5rem;
+  max-width: 440px;
+  margin-top: 2.25rem;
 }
 
 .invite__input {
   flex: 1 1 14rem;
   min-width: 0;
-  padding: 1.1875rem 1.25rem; /* py19 px20 */
-  border: 1px solid transparent;
-  background: var(--primary-container);
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 0.75rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--on-dark-muted);
+  background: transparent;
+  border-radius: 0;
   font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  font-style: italic;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
   color: var(--surface);
+  transition: border-color var(--duration) var(--ease);
 }
 
 .invite__input::placeholder {
@@ -87,7 +81,7 @@
 }
 
 .invite__input:focus-visible {
-  border-color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
 }
 
 /*
@@ -104,9 +98,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 1.125rem 1.5rem;
-  border: 0;
-  background: var(--gold);
+  min-height: 44px;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--gold-light);
+  background: rgba(254, 212, 136, 0.08);
   border-radius: var(--radius-sm);
   font-family: var(--font-ui);
   font-size: var(--text-button);
@@ -114,24 +109,24 @@
   font-weight: 500;
   letter-spacing: var(--tracking-button);
   text-transform: uppercase;
-  color: var(--surface-card);
+  color: var(--gold-pale);
   cursor: pointer;
   transition:
-    filter var(--duration) var(--ease),
-    transform var(--duration) var(--ease),
-    box-shadow var(--duration) var(--ease);
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
 }
 
-/* Steps up on hover, presses down on click. The dark ground has no
- * shadow to cast, so the lift carries it on its own. */
 .invite__cta:hover {
-  filter: brightness(1.08);
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--surface-card);
   transform: translateY(-1px);
 }
 
 .invite__cta:active {
-  filter: brightness(0.97);
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.985);
 }
 
 .invite__status {
@@ -150,30 +145,6 @@
   color: var(--error-text);
 }
 
-/* ---- Guarantee badges ---- */
-.invite__guarantees {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-  margin: 2.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.invite__guarantees li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-ui);
-  font-size: var(--text-eyebrow);
-  line-height: var(--leading-eyebrow);
-  font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-}
-
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   .invite__title {
@@ -183,23 +154,14 @@
 
   .invite__form {
     flex-direction: column;
+    align-items: stretch;
   }
 
-  /*
-   * In a column container the flex-basis applies to the HEIGHT, so
-   * `flex: 1 1 14rem` above would render the one-line email field 224px tall.
-   */
   .invite__input {
     flex: 0 0 auto;
   }
 
   .invite__cta {
     width: 100%;
-  }
-
-  .invite__guarantees {
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
   }
 }
