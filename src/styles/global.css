@@ -91,6 +91,11 @@ a {
   color: var(--gold);
 }
 
+::selection {
+  background: rgb(254 212 136 / 0.45);
+  color: var(--primary);
+}
+
 /* ---- Focus ---- */
 :focus-visible {
   outline: 2px solid var(--gold);
@@ -139,6 +144,10 @@ a {
  * (~780px) so the page reads like an imperial folio rather than a full-width
  * band. Flat, no texture — the scroll feel comes from the unroll motion and
  * section edge rules, not from faux paper. */
+.page-shell {
+  position: relative;
+}
+
 .scroll-column {
   max-width: var(--reading-max);
   margin-inline: auto;
@@ -168,50 +177,26 @@ a {
   pointer-events: none;
 }
 
-/* ---- Scroll reveal ----
- * Sections opt in with a data-reveal attribute; useReveal adds .is-in the
- * first time one enters the viewport. The section's top hairline draws
- * itself left to right, then the section's content rises into the space
- * that rule just opened — so the page reads as sections coming up to meet
- * you rather than as you descending through a static one.
- *
- * The rise targets the section's Container, never the section itself:
- * translating the section would drag its alternating background along and
- * tear a seam against its neighbour. Cards and body copy are not staggered
- * one by one either — the block moves as a single composed unit, which is
- * the difference between a section arriving and a pile of tiles fading in.
- *
- * Both rules are fenced twice: .has-js (set by main.tsx) so a page with no
- * scripting shows everything, and prefers-reduced-motion: no-preference so
- * motion-sensitive visitors never meet a hidden state to begin with. */
+/* ---- Scroll reveal (GSAP ScrollTrigger) ----
+ * Sections opt in with [data-reveal]; useReveal.ts drives the top plum
+ * hairline and the composed clip-path + weighted upward unwrap
+ * (duration: 0.95s, ease: power3.out) inside prefers-reduced-motion:
+ * no-preference. Static CSS keeps the plum top rule visible by default so
+ * reduced-motion and no-JS visitors never see a hidden state. */
+[data-reveal] {
+  background-image: linear-gradient(to right, var(--primary), var(--primary));
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 1px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .has-js [data-reveal] {
-    background-image: linear-gradient(to right, var(--primary), var(--primary));
-    background-repeat: no-repeat;
-    background-position: top left;
     background-size: 0% 1px;
-    transition: background-size 600ms var(--ease);
   }
 
   .has-js [data-reveal].is-in {
     background-size: 100% 1px;
-  }
-
-  /* The offset scales with the viewport so it always fits inside
-   * --section-pad-y, whose floor is 72px. transform gets the expressive
-   * ease-out — it lifts quickly and settles long — while opacity keeps the
-   * standard ease so the text never pops in ahead of its own movement. */
-  .has-js [data-reveal] > .container {
-    opacity: 0;
-    transform: translateY(clamp(2.5rem, 5vw, 3.5rem));
-    transition:
-      opacity 650ms var(--ease) 600ms,
-      transform 900ms var(--ease-out) 600ms;
-  }
-
-  .has-js [data-reveal].is-in > .container {
-    opacity: 1;
-    transform: none;
   }
 }
 

@@ -1,0 +1,198 @@
+/* Wax-sealed loading scroll gate — centered parchment scroll framed on
+ * quiet margins, bound by an antique-gold ribbon and Aphorms wax seal. */
+
+.seal-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+  background: transparent;
+}
+
+.seal-gate__half {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: var(--surface-low);
+  will-change: transform;
+}
+
+.seal-gate__half--top {
+  align-items: flex-end;
+}
+
+.seal-gate__half--bottom {
+  align-items: flex-start;
+}
+
+/* Centered scroll sheet framed on subtle parchment margins */
+.seal-gate__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(var(--reading-max), 100%);
+  height: 100%;
+  padding-inline: var(--gutter);
+  background: var(--surface);
+  border-inline: 1px solid var(--chip);
+  text-align: center;
+}
+
+.seal-gate__half--top .seal-gate__sheet {
+  justify-content: flex-end;
+  padding-bottom: 4.25rem;
+  border-bottom: 1px solid var(--chip);
+  background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface) 22%, var(--surface) 100%);
+}
+
+.seal-gate__half--bottom .seal-gate__sheet {
+  justify-content: flex-start;
+  padding-top: 4.25rem;
+  border-top: 1px solid var(--chip);
+  background: linear-gradient(0deg, var(--surface-low) 0%, var(--surface) 22%, var(--surface) 100%);
+}
+
+.seal-gate__eyebrow {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.seal-gate__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.seal-gate__prompt {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--body);
+}
+
+.seal-gate__hint {
+  margin-top: 0.375rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+/* Horizontal antique-gold ribbon across the center scroll seam */
+.seal-gate__ribbon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(var(--reading-max), 100%);
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--gold-light) 16%,
+    var(--gold) 50%,
+    var(--gold-light) 84%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Wax Seal medallion centered on the scroll seam */
+.seal-gate__seal-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.seal-gate__seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.75rem;
+  height: 6.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.seal-gate__wax-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 20px rgba(38, 4, 47, 0.22));
+  pointer-events: none;
+}
+
+.seal-gate__wax-body {
+  fill: var(--tertiary-deep);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.seal-gate__wax-ring {
+  fill: none;
+  stroke: var(--gold-pale);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.seal-gate__seal .insignia {
+  position: relative;
+  z-index: 1;
+}
+
+.seal-gate__seal:hover {
+  transform: scale(1.05);
+}
+
+.seal-gate__seal:active {
+  transform: scale(0.96);
+}
+
+.seal-gate__seal:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+  .seal-gate__sheet {
+    border-inline: 0;
+  }
+
+  .seal-gate__half--top .seal-gate__sheet {
+    padding-bottom: 3.75rem;
+  }
+
+  .seal-gate__half--bottom .seal-gate__sheet {
+    padding-top: 3.75rem;
+  }
+
+  .seal-gate__seal {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+}
