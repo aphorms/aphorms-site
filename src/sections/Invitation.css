@@ -9,14 +9,18 @@
 
 .invite__halo {
   position: absolute;
-  bottom: -192px;
+  bottom: -240px;
   left: 50%;
   transform: translateX(-50%);
-  width: 800px;
-  height: 500px;
+  width: 920px;
+  height: 600px;
   border-radius: 50%;
-  background: rgba(119, 90, 25, 0.15);
-  filter: blur(64px);
+  background: radial-gradient(
+    ellipse 58% 58% at 50% 50%,
+    rgba(119, 90, 25, 0.16) 0%,
+    rgba(119, 90, 25, 0.07) 45%,
+    rgba(119, 90, 25, 0) 74%
+  );
   pointer-events: none;
 }
 

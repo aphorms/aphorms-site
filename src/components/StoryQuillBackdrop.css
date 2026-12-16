@@ -1,0 +1,76 @@
+/* Full-viewport storytelling ink & quill backdrop.
+ * Fixed behind all readable sections (z-index: 0, pointer-events: none) so
+ * giant, low-opacity calligraphic strokes draw smoothly with scroll like an
+ * Awwwards editorial narrative without ever competing with text. */
+
+.story-quill {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.story-quill__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.story-quill__stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-quill__stroke--gold {
+  stroke: var(--gold);
+  opacity: 0.16;
+  stroke-width: 1.4;
+}
+
+.story-quill__stroke--gold-soft {
+  stroke: var(--gold);
+  opacity: 0.1;
+  stroke-width: 1;
+}
+
+.story-quill__stroke--plum {
+  stroke: var(--primary);
+  opacity: 0.08;
+  stroke-width: 1.1;
+}
+
+.story-quill__stroke--quill {
+  stroke: var(--gold);
+  opacity: 0.2;
+  stroke-width: 1.35;
+}
+
+.story-quill__dot {
+  fill: var(--gold);
+  opacity: 0.22;
+}
+
+/* Subtle warm parchment wash across the viewport edges so the page feels unified */
+.story-quill__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 18%,
+    rgba(254, 212, 136, 0.14) 0%,
+    rgba(251, 249, 245, 0) 70%
+  );
+}
+
+@media (max-width: 768px) {
+  .story-quill__stroke--gold,
+  .story-quill__stroke--quill {
+    opacity: 0.11;
+  }
+  .story-quill__stroke--gold-soft,
+  .story-quill__stroke--plum {
+    opacity: 0.06;
+  }
+}
