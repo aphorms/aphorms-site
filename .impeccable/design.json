@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T04:43:00Z",
+  "title": "Design System: Aphorms — The Quiet Folio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Imperial Plum",
+        "canonical": "#26042f",
+        "tonalRamp": ["#120217", "#26042f", "#3d1a45", "#56325e", "#76517f", "#9e7ca6", "#ccb6d1", "#f0e8f2"]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Plum Container",
+        "canonical": "#3d1a45",
+        "tonalRamp": ["#1b0b1f", "#2e1334", "#3d1a45", "#593063", "#794d84", "#9e76a8", "#cbb2d1", "#efe8f1"]
+      },
+      "on-dark-muted": {
+        "role": "primary",
+        "displayName": "Muted Plum on Dark",
+        "canonical": "#ad81b3",
+        "tonalRamp": ["#2c1d2e", "#4a324d", "#6d4c72", "#906b95", "#ad81b3", "#c8a7cd", "#e1cee4", "#f5eff6"]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Antique Gold",
+        "canonical": "#775a19",
+        "tonalRamp": ["#241a06", "#42300b", "#5f4815", "#775a19", "#9b7828", "#c29c46", "#e4c57e", "#f7edd5"]
+      },
+      "gold-deep": {
+        "role": "secondary",
+        "displayName": "Antique Gold Deep",
+        "canonical": "#5f4815",
+        "tonalRamp": ["#1e1605", "#352709", "#4a370e", "#5f4815", "#816422", "#a9873b", "#d3b774", "#f4ecd8"]
+      },
+      "gold-light": {
+        "role": "secondary",
+        "displayName": "Pale Gold Light",
+        "canonical": "#fed488",
+        "tonalRamp": ["#3a2c11", "#654d20", "#957230", "#c69945", "#e9b963", "#fed488", "#fee4b3", "#fef4e1"]
+      },
+      "gold-pale": {
+        "role": "secondary",
+        "displayName": "Gold Pale",
+        "canonical": "#ffdea5",
+        "tonalRamp": ["#3b2f19", "#66522e", "#947844", "#c59f5c", "#eac179", "#ffdea5", "#ffebd0", "#fff7eb"]
+      },
+      "tertiary-deep": {
+        "role": "tertiary",
+        "displayName": "Crimson Wax Seal",
+        "canonical": "#590017",
+        "tonalRamp": ["#210008", "#3d000f", "#590017", "#7d132c", "#a33349", "#c95f72", "#e69da9", "#f8e2e6"]
+      },
+      "error-text": {
+        "role": "tertiary",
+        "displayName": "Soft Rose Error",
+        "canonical": "#ffb2b7",
+        "tonalRamp": ["#3b1619", "#63262b", "#8f3a41", "#bb565e", "#e07e86", "#ffb2b7", "#ffd2d5", "#ffeff0"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Parchment Canvas",
+        "canonical": "#fbf9f5",
+        "tonalRamp": ["#2e2c29", "#524f49", "#78736b", "#9f998f", "#c4beb3", "#dfd9cf", "#f0ece5", "#fbf9f5"]
+      },
+      "surface-low": {
+        "role": "neutral",
+        "displayName": "Alabaster Low",
+        "canonical": "#f5f3ef",
+        "tonalRamp": ["#2b2926", "#4f4c46", "#736f67", "#99948b", "#bdb8ae", "#dad5cc", "#ece9e2", "#f5f3ef"]
+      },
+      "surface-card": {
+        "role": "neutral",
+        "displayName": "Pure Card Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#242424", "#474747", "#6b6b6b", "#8f8f8f", "#b3b3b3", "#d4d4d4", "#ececec", "#ffffff"]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "Chip Linen",
+        "canonical": "#eae8e4",
+        "tonalRamp": ["#292724", "#4c4944", "#706c65", "#948f86", "#b8b3a9", "#d2cdc4", "#e3e0da", "#eae8e4"]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink Charcoal",
+        "canonical": "#1b1c1a",
+        "tonalRamp": ["#111211", "#1b1c1a", "#363834", "#555752", "#767872", "#9c9e98", "#c8cac5", "#eef0ec"]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Editorial Body Ink",
+        "canonical": "#4d444c",
+        "tonalRamp": ["#1f1a1e", "#362f35", "#4d444c", "#6c606a", "#8d808b", "#b2a7b1", "#d6cfd5", "#f1eef0"]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Muted Slate Ink",
+        "canonical": "#756b74",
+        "tonalRamp": ["#211d20", "#3a3439", "#574e56", "#756b74", "#968c95", "#b7aeb6", "#d8d2d7", "#f2eff1"]
+      },
+      "ink-on-dark": {
+        "role": "neutral",
+        "displayName": "Ink on Dark",
+        "canonical": "#f2f0ed",
+        "tonalRamp": ["#292725", "#4a4744", "#6e6a65", "#938e88", "#b7b2ab", "#d5d1cb", "#e8e5e0", "#f2f0ed"]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Soft Mauve Placeholder",
+        "canonical": "#cfc3cd",
+        "tonalRamp": ["#2b242a", "#4d414b", "#726270", "#978695", "#b9a8b7", "#cfc3cd", "#e4dce3", "#f6f2f5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero quote only with italic accent emphasis." },
+      "headline-lg": { "displayName": "Headline Large", "purpose": "Closing Invitation section heading." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings and wax-seal gate title." },
+      "title": { "displayName": "Title", "purpose": "Card headings across Tenets, Pillars, and Anatomy." },
+      "quote": { "displayName": "Quote", "purpose": "Featured aphorism pull quotes inside cards." },
+      "numeral": { "displayName": "Numeral", "purpose": "Roman numerals I–V in Five Quiet Commitments." },
+      "body-lg": { "displayName": "Body Large", "purpose": "Lead copy, Sandbox textarea, Invitation subtext, and Peace tenet body." },
+      "body": { "displayName": "Body", "purpose": "Default reading copy across parchment surfaces." },
+      "button": { "displayName": "Button", "purpose": "Uppercase tracked labels on all buttons and primary nav actions." },
+      "label": { "displayName": "Label", "purpose": "Uppercase eyebrows, chips, status lines, and footer metadata." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 1px rgba(0, 0, 0, 0.05)", "purpose": "Subtle grounding on crisp white Tenet cards." },
+      { "name": "lifted", "value": "0 10px 15px -3px rgba(0, 0, 0, 0.1)", "purpose": "One step up for the dark plum Peace tenet card." },
+      { "name": "elevated", "value": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)", "purpose": "Focal elevation for the interactive Sandbox card." },
+      { "name": "button", "value": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)", "purpose": "Gentle lift on solid primary buttons." },
+      { "name": "wax-seal", "value": "drop-shadow(0 12px 20px rgba(38, 4, 47, 0.22))", "purpose": "Tactile plum-tinted shadow under the entry wax seal medallion." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Standard easing for micro-interactions and drawn underlines." },
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Arrivals, exits, and hover lifts." },
+      { "name": "duration", "value": "180ms", "purpose": "Interactive transitions for buttons, nav links, and inputs." },
+      { "name": "scroll-unwrap", "value": "0.95s power3.out (clip-path inset 10%→0%, y 32→0)", "purpose": "Composed section unwrap on ScrollTrigger start 'top 82%'." },
+      { "name": "hero-typing", "value": "0.22s power2.out per char, 0.028s stagger + 1.0s straight stroke", "purpose": "Hero quote typing reveal and left-to-right straight gold pen stroke." },
+      { "name": "seal-unroll", "value": "1.45s power3.inOut", "purpose": "Slow parting of the wax-sealed scroll halves." },
+      { "name": "quill-backdrop", "value": "ScrollTrigger scrub 1.4", "purpose": "Continuous calligraphic SVG strokes drawn behind content on scroll." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "768px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "desktop", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid plum action button used in the interactive Note Sandbox.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Save Note</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.375rem; border: 0; background: var(--primary-container); border-radius: var(--radius-sm); box-shadow: var(--shadow-button); font-family: var(--font-ui); font-size: var(--text-button); line-height: var(--leading-button); font-weight: 500; letter-spacing: var(--tracking-button); text-transform: uppercase; color: var(--surface); cursor: pointer; transition: background var(--duration) var(--ease), transform var(--duration) var(--ease); } .ds-btn-primary:hover { background: var(--primary); transform: translateY(-1px); } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Invitation Button",
+      "kind": "button",
+      "refersTo": "button-invite",
+      "description": "Outlined pale-gold CTA on the dark plum Invitation band.",
+      "html": "<div class=\"ds-dark-stage\"><button class=\"ds-btn-invite\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"currentColor\"/></svg>Notify Me</button></div>",
+      "css": ".ds-dark-stage { padding: 1.5rem; background: var(--primary); border-radius: var(--radius-md); display: inline-flex; } .ds-btn-invite { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.875rem 1.5rem; border: 1px solid var(--gold-light); background: rgba(254, 212, 136, 0.08); border-radius: var(--radius-sm); font-family: var(--font-ui); font-size: var(--text-button); line-height: var(--leading-button); font-weight: 500; letter-spacing: var(--tracking-button); text-transform: uppercase; color: var(--gold-pale); cursor: pointer; transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease), color var(--duration) var(--ease), transform var(--duration) var(--ease); } .ds-btn-invite:hover { background: var(--gold); border-color: var(--gold); color: var(--surface-card); transform: translateY(-1px); } .ds-btn-invite:active { transform: scale(0.985); } .ds-btn-invite:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }"
+    },
+    {
+      "name": "Note Chip",
+      "kind": "chip",
+      "refersTo": "chip-note",
+      "description": "Compact uppercase tag used on note decks and tenet cards.",
+      "html": "<span class=\"ds-chip\">Personal Note</span>",
+      "css": ".ds-chip { display: inline-block; padding: 0.25rem 0.625rem; background: var(--chip); border-radius: var(--radius-chip); font-family: var(--font-ui); font-size: var(--text-eyebrow); line-height: var(--leading-eyebrow); font-weight: 600; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--primary); }"
+    },
+    {
+      "name": "Pillar Card",
+      "kind": "card",
+      "refersTo": "card-pillar",
+      "description": "Flat tonal alabaster card from the equal 2x2 Four Simple Parts grid.",
+      "html": "<article class=\"ds-pillar\"><div class=\"ds-pillar-head\"><span class=\"ds-pillar-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2\" width=\"11\" height=\"12\" rx=\"1.5\" stroke=\"#ffdea5\" stroke-width=\"1.3\"/><path d=\"M5.5 6h5M5.5 9h3.5\" stroke=\"#ffdea5\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg></span><h3 class=\"ds-pillar-title\">Private Notes</h3></div><p class=\"ds-pillar-body\">Jot down passing thoughts or aphorisms without friction in a calm, clean layout.</p></article>",
+      "css": ".ds-pillar { display: flex; flex-direction: column; gap: 1.125rem; padding: 2rem; background: var(--surface-low); border-radius: var(--radius-lg); max-width: 320px; } .ds-pillar-head { display: flex; align-items: center; gap: 0.875rem; } .ds-pillar-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--primary-container); border-radius: var(--radius-md); flex-shrink: 0; } .ds-pillar-title { margin: 0; font-family: var(--font-display); font-size: 1.375rem; line-height: 1.25; font-weight: 500; color: var(--primary); } .ds-pillar-body { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; color: var(--body); }"
+    },
+    {
+      "name": "Underline Email Input",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "Ledger-line email input used inside the dark Invitation band.",
+      "html": "<div class=\"ds-input-stage\"><input class=\"ds-input-underline\" type=\"email\" placeholder=\"you@domain.com\" aria-label=\"Email address\" /></div>",
+      "css": ".ds-input-stage { padding: 1.25rem 1.5rem; background: var(--primary); border-radius: var(--radius-md); max-width: 340px; } .ds-input-underline { width: 100%; min-height: 44px; padding: 0.75rem 0.25rem; border: 0; border-bottom: 1px solid var(--on-dark-muted); background: transparent; border-radius: 0; font-family: var(--font-body); font-style: italic; font-size: var(--text-body-lg); color: var(--surface); transition: border-color var(--duration) var(--ease); } .ds-input-underline::placeholder { color: var(--placeholder); } .ds-input-underline:focus-visible { border-bottom-color: var(--gold-light); outline: 2px solid var(--gold-light); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation Link",
+      "kind": "nav",
+      "description": "Uppercase tracked anchor link with left-to-right drawn pale-gold underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#tenets\">Philosophy</a><a class=\"ds-nav-link ds-nav-cta\" href=\"#invitation\">Begin</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 1.5rem; font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.0625rem; text-transform: uppercase; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0.5rem; color: var(--body); text-decoration: none; background-image: linear-gradient(var(--gold-light), var(--gold-light)); background-repeat: no-repeat; background-origin: content-box; background-position: 0 100%; background-size: 0 1px; transition: color var(--duration) var(--ease), background-size var(--duration) var(--ease); } .ds-nav-link:hover, .ds-nav-link:focus-visible { color: var(--primary); background-size: 100% 1px; outline: none; } .ds-nav-cta, .ds-nav-cta:hover { color: var(--gold); }"
+    },
+    {
+      "name": "Wax Seal Medallion",
+      "kind": "custom",
+      "refersTo": "wax-seal",
+      "description": "Scalloped crimson wax seal embossed with The Ruled A mark that unrolls the entry scroll.",
+      "html": "<button class=\"ds-seal\" type=\"button\" aria-label=\"Break wax seal\"><svg class=\"ds-seal-wax\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><path d=\"M60 5 C71 4 79 9 88 14 C97 19 106 26 110 36 C115 47 116 58 113 70 C110 81 104 92 94 100 C84 109 73 114 60 115 C47 115 36 109 26 101 C17 93 10 83 7 71 C4 59 5 47 10 36 C15 25 23 18 33 13 C42 8 50 5 60 5 Z\" fill=\"var(--tertiary-deep)\" stroke=\"var(--primary)\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"60\" r=\"42\" fill=\"none\" stroke=\"var(--gold-pale)\" stroke-width=\"1\" opacity=\"0.6\"/></svg><svg class=\"ds-seal-mark\" width=\"38\" height=\"38\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#ffdea5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 55 32 9 53 55\" stroke-width=\"7\"/><path d=\"M9 35h46\" stroke-width=\"5\"/></g></svg></button>",
+      "css": ".ds-seal { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform var(--duration) var(--ease-out); } .ds-seal-wax { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 12px 20px rgba(38, 4, 47, 0.22)); } .ds-seal-mark { position: relative; z-index: 1; } .ds-seal:hover { transform: scale(1.05); } .ds-seal:active { transform: scale(0.96); } .ds-seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Folio",
+    "overview": "Aphorms treats personal thinking like a private, well-kept book rather than a social feed. Every surface, margin, and interaction reinforces stillness: warm parchment grounds absorb glare, deep imperial plum anchors headings and focal moments, and antique gold appears sparingly as rule lines, seal rings, and quiet interactive cues.\n\nThe landing experience is light-only (color-scheme: light) and deliberately centered like an archival folio (780px reading column) inside generous outer parchment margins. Motion follows the physical metaphor of opening a sealed scroll and reading calmly downward—opening on a wax-sealed folio gate, typing the hero statement with a straight pen-drawn underline and dot, unwrapping each section cleanly via GSAP ScrollTrigger (clip-path + weighted upward settle), and weaving translucent calligraphic quill strokes behind the outer margins.",
+    "keyCharacteristics": [
+      "Warm ivory-parchment ground with tonal surface shifts instead of harsh borders or heavy shadows.",
+      "Three-voice typography: Playfair Display for editorial statements, Newsreader for calm reading prose, Inter for uppercase metadata and controls.",
+      "Plain, accessible language paired with quiet, bookish dignity—never loud engagement UI, vanity metrics, or agency-style spectacle.",
+      "Native scrolling preserved with prefers-reduced-motion fallbacks and no-JS readability.",
+      "Brand mark The Ruled A rendered flat in plum on parchment and pale gold on dark plum or crimson wax."
+    ],
+    "rules": [
+      { "name": "The Restrained Gold Rule", "body": "Gold highlights emphasis, rules, and interactive confirmation—never flood backgrounds or large card bodies with saturated gold.", "section": "colors" },
+      { "name": "The Dual-Context Contrast Rule", "body": "On light parchment, focus rings use antique gold (gold); on dark plum (primary), switch focus rings to pale gold (gold-light) and placeholders to placeholder to preserve WCAG contrast floors.", "section": "colors" },
+      { "name": "The Clear Hierarchy Rule", "body": "Reserve italic Playfair Display strictly for hero poetic emphasis and focal titles; reserve uppercase tracked Inter strictly for labels, nav links, chips, and buttons—never for long reading sentences.", "section": "typography" },
+      { "name": "The Earned Shadow Rule", "body": "Keep structural grids, rows, and nested notes flat via tonal shifts (surface vs surface-low). Reserve pronounced shadows strictly for focal interactive objects (the Sandbox card and the Wax Seal medallion).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use CSS custom properties from src/styles/tokens.css in every stylesheet; never hardcode raw hex values in section CSS.",
+      "Do keep Aphorms as the brand name, \"Every thought deserves a plate to be tasted.\" as the canonical tagline, and The Ruled A flat mark without added glow/container noise.",
+      "Do maintain plain, accessible copy that intermediate readers understand immediately (avoid unnecessary archival/literary jargon in UI controls).",
+      "Do preserve native browser scrolling, 44px minimum touch targets, WCAG AA contrast (outline / placeholder-on-light on light, gold-light / placeholder on dark), and prefers-reduced-motion static fallbacks.",
+      "Do gate GSAP reveals inside gsap.matchMedia() for (prefers-reduced-motion: no-preference) so content is never trapped invisible."
+    ],
+    "donts": [
+      "Don't nest bordered or shadowed mini-cards inside content cards (keep cards calm and flat-surfaced).",
+      "Don't add unrequested floating pens, parallax drift, scroll-jacking libraries (e.g., Lenis), or chaotic per-tile stagger animations.",
+      "Don't introduce dark mode styles on the current landing page (color-scheme: light only).",
+      "Don't add fake paper/grain image textures, deckle borders, or unsupported cryptographic/encryption claims.",
+      "Don't cite DESIGN.md prose from before this document; src/styles/tokens.css and this file are aligned as the single source of truth."
+    ]
+  }
+}
