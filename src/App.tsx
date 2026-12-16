@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { ScrollSealGate } from './components/ScrollSealGate'
-import { StoryQuillBackdrop } from './components/StoryQuillBackdrop'
 import { Footer } from './sections/Footer'
 import { Header } from './sections/Header'
 import { Hero } from './sections/Hero'
@@ -26,7 +25,6 @@ export function App() {
 
   return (
     <div className="page-shell">
-      <StoryQuillBackdrop />
       {gateMounted && (
         <ScrollSealGate
           onRevealStart={() => setHeroReady(true)}
