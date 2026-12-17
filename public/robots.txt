@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aphorms.casa/sitemap.xml
