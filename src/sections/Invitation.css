@@ -1,4 +1,4 @@
-/* Section 7 — Grand Invitation (the only dark band) */
+/* Section 7 — Grand Invitation / v0.1.1 Beta Downloads (the only dark band) */
 
 .invite {
   position: relative;
@@ -41,6 +41,7 @@
   letter-spacing: var(--tracking-h2-lg);
   font-weight: 400;
   color: var(--surface);
+  text-wrap: balance;
 }
 
 .invite__sub {
@@ -52,42 +53,6 @@
   color: var(--ink-on-dark);
 }
 
-/* ---- Form ---- */
-.invite__form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 1rem;
-  width: 100%;
-  max-width: 440px;
-  margin-top: 2.25rem;
-}
-
-.invite__input {
-  flex: 1 1 14rem;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0.75rem 0.25rem;
-  border: 0;
-  border-bottom: 1px solid var(--on-dark-muted);
-  background: transparent;
-  border-radius: 0;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: var(--text-body-lg);
-  line-height: var(--leading-body-lg);
-  color: var(--surface);
-  transition: border-color var(--duration) var(--ease);
-}
-
-.invite__input::placeholder {
-  color: var(--placeholder);
-}
-
-.invite__input:focus-visible {
-  border-bottom-color: var(--gold-light);
-}
-
 /*
  * global.css draws focus outlines in --gold, which is only 2.86:1 against
  * --primary — under the 3:1 non-text floor (WCAG 1.4.11). Use the pale gold
@@ -97,13 +62,30 @@
   outline-color: var(--gold-light);
 }
 
+/* ---- Download controls ---- */
+.invite__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.invite__download-item {
+  display: flex;
+}
+
 .invite__cta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   min-height: 44px;
-  padding: 0.875rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid var(--gold-light);
   background: rgba(254, 212, 136, 0.08);
   border-radius: var(--radius-sm);
@@ -111,15 +93,24 @@
   font-size: var(--text-button);
   line-height: var(--leading-button);
   font-weight: 500;
-  letter-spacing: var(--tracking-button);
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--gold-pale);
-  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
   transition:
     background var(--duration) var(--ease),
     border-color var(--duration) var(--ease),
     color var(--duration) var(--ease),
     transform var(--duration) var(--ease);
+}
+
+.invite__cta-size {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--placeholder);
+  transition: color var(--duration) var(--ease);
 }
 
 .invite__cta:hover {
@@ -129,24 +120,74 @@
   transform: translateY(-1px);
 }
 
+.invite__cta:hover .invite__cta-size {
+  color: var(--surface-card);
+}
+
 .invite__cta:active {
   transform: scale(0.985);
 }
 
-.invite__status {
-  min-height: 1.25rem;
-  margin-top: 1rem;
+/* ---- Secondary links (checksums, release notes, feedback) ---- */
+.invite__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.5rem;
   font-family: var(--font-ui);
-  font-size: var(--text-eyebrow);
-  line-height: var(--leading-eyebrow);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--on-dark-muted);
+}
+
+.invite__meta a {
+  color: var(--gold-pale);
+  text-decoration: underline;
+  text-decoration-color: rgba(254, 212, 136, 0.45);
+  text-underline-offset: 0.25em;
+  transition:
+    color var(--duration) var(--ease),
+    text-decoration-color var(--duration) var(--ease);
+}
+
+.invite__meta a:hover {
+  color: var(--surface);
+  text-decoration-color: var(--surface);
+}
+
+/* ---- Install & privacy notes ---- */
+.invite__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 36rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(254, 212, 136, 0.22);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--placeholder);
+}
+
+.invite__notes strong {
   font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  color: var(--ink-on-dark);
+}
+
+.invite__notes code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
   color: var(--gold-pale);
 }
 
-.invite__status--error {
-  color: var(--error-text);
+.invite__privacy {
+  margin-top: 0.375rem;
 }
 
 /* ---- Responsive ---- */
@@ -155,17 +196,20 @@
     font-size: 2rem;
     line-height: 1.25;
   }
+}
 
-  .invite__form {
+@media (max-width: 560px) {
+  .invite__downloads {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .invite__input {
-    flex: 0 0 auto;
+  .invite__download-item,
+  .invite__cta {
+    width: 100%;
   }
 
   .invite__cta {
-    width: 100%;
+    white-space: normal;
   }
 }

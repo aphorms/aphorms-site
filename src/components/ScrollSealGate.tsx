@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Insignia } from './ui'
 import { gsap, prefersReducedMotion, ScrollTrigger } from '../lib/gsap'
 import './ScrollSealGate.css'
@@ -23,6 +23,19 @@ export function ScrollSealGate({ onRevealStart, onOpened }: ScrollSealGateProps)
   const sealWrapRef = useRef<HTMLDivElement>(null)
 
   const [isOpening, setIsOpening] = useState(false)
+
+  /* Lock root scrolling while the wax seal overlay is mounted.
+     Restores unconditionally on unmount (including prefers-reduced-motion). */
+  useEffect(() => {
+    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = prevHtmlOverflow
+    }
+  }, [])
 
   const handleOpen = () => {
     if (isOpening) return

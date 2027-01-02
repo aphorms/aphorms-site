@@ -85,7 +85,7 @@
   font-size: 3rem; /* 48px */
   line-height: 56px;
   letter-spacing: -0.02em;
-  color: rgba(254, 212, 136, 0.6);
+  color: var(--gold);
 }
 
 .tenet__numeral--pale {
@@ -93,6 +93,7 @@
 }
 
 .tenet__chip {
+  flex-shrink: 0;
   padding: 0.25rem 0.625rem;
   background: var(--tenet-chip);
   border-radius: var(--radius-chip);
@@ -104,6 +105,7 @@
   text-transform: uppercase;
   color: var(--gold);
   text-align: center;
+  white-space: nowrap;
 }
 
 .tenet__chip--pill {

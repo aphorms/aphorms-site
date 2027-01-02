@@ -149,9 +149,11 @@ a {
 }
 
 .scroll-column {
-  max-width: var(--reading-max);
-  margin-inline: auto;
   width: 100%;
+}
+
+.scroll-column > section > .container {
+  max-width: var(--reading-max);
 }
 
 /* Royal Scroll: every section is a positioned sheet so the thread motif

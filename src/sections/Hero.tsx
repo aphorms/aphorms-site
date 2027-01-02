@@ -280,11 +280,18 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               <em>
                 <TypedWords text="thought" />
               </em>{' '}
-              <TypedWords text="deserves a" />{' '}
+              <TypedWords text="deserves" />
             </span>
             <span className="hero__line hero__line--second">
+              <span className="hero__word">
+                <TypedWords text="a" />
+                {'\u00a0'}
+                <em className="hero__title-accent">
+                  <TypedWords text="plate" />
+                </em>
+              </span>{' '}
               <em className="hero__title-accent">
-                <TypedWords text="plate to be tasted" />
+                <TypedWords text="to be tasted" />
               </em>
               <span className="hero__char">.</span>
               <span className="hero__caret" aria-hidden="true" />
@@ -319,27 +326,9 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             <span className="hero__signature-inner">
               <a
                 className="hero__signature-link"
-                href="https://github.com/Lucifer516-sudoer/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:theaphorms@gmail.com"
               >
-                <span>- Lucifer516-sudoer</span>
-                <svg
-                  className="hero__signature-arrow"
-                  width="11"
-                  height="11"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 9 9 3M4.5 3H9v4.5"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <span>— Harish</span>
               </a>
             </span>
           </p>

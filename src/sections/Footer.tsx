@@ -24,9 +24,9 @@ export function Footer() {
         </nav>
 
         <p className="site-footer__signoff">
-          <span>aphorms.casa</span>
+          <a href="#top">aphorms.casa</a>
           <span aria-hidden="true">•</span>
-          <span>- Lucifer516-sudoer</span>
+          <a href="mailto:theaphorms@gmail.com">— Harish</a>
         </p>
       </Container>
     </footer>
