@@ -2,13 +2,12 @@ import { useLayoutEffect } from 'react'
 import { gsap, NO_MOTION_PREF_QUERY, ScrollTrigger } from '../lib/gsap'
 
 /**
- * Orchestrates the "gift unwrap" reveal for every `[data-reveal]` section:
+ * Orchestrates the calm upward reveal for every `[data-reveal]` section:
  * - Imperial-plum top hairline draws left-to-right (`.is-in` + background-size).
- * - Section container unwraps smoothly via `clip-path: inset(10% 0% 0% 0%)` -> `0%`
- *   paired with a weighted upward settle (`y: 32 -> 0`, `opacity: 0 -> 1`,
- *   `duration: 0.95`, `ease: "power3.out"`).
- * - Calm 2-tier pacing (`0.1s` stagger between section header/intro and body/grid)
- *   rather than chaotic per-card tile pop-ins.
+ * - Section container settles smoothly upward (`y: 20 -> 0`, `opacity: 0 -> 1`,
+ *   `duration: 0.55`, `ease: "power3.out"`) with no top clip-path so eyebrow
+ *   labels are never sliced mid-scroll.
+ * - Quick 2-tier pacing between section header/intro and body/grid.
  *
  * Scoped inside `gsap.matchMedia()` for `(prefers-reduced-motion: no-preference)`,
  * so reduced-motion visitors and no-JS environments see all content immediately.
@@ -36,7 +35,7 @@ export function useReveal() {
         )
 
         /* Partition Invitation (which has no <header>) into 2 composed tiers:
-           intro (emblem + title + subtitle) and action (form + status + guarantees). */
+           intro (emblem + title + subtitle) and action (downloads + meta + notes). */
         const tierOne: HTMLElement[] = header
           ? [header]
           : bodyNodes.slice(0, Math.min(3, bodyNodes.length))
@@ -47,11 +46,10 @@ export function useReveal() {
         gsap.set(section, { backgroundSize: '0% 1px' })
         gsap.set(container, {
           opacity: 0,
-          y: 32,
-          clipPath: 'inset(10% 0% 0% 0%)',
+          y: 20,
         })
-        if (tierOne.length > 0) gsap.set(tierOne, { opacity: 0, y: 14 })
-        if (tierTwo.length > 0) gsap.set(tierTwo, { opacity: 0, y: 18 })
+        if (tierOne.length > 0) gsap.set(tierOne, { opacity: 0, y: 10 })
+        if (tierTwo.length > 0) gsap.set(tierTwo, { opacity: 0, y: 12 })
 
         const reveal = () => {
           section.classList.add('is-in')
@@ -62,7 +60,7 @@ export function useReveal() {
             section,
             {
               backgroundSize: '100% 1px',
-              duration: 0.55,
+              duration: 0.4,
               ease: 'power2.out',
             },
             0,
@@ -71,11 +69,10 @@ export function useReveal() {
             {
               opacity: 1,
               y: 0,
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 0.95,
-              clearProps: 'clipPath,transform',
+              duration: 0.55,
+              clearProps: 'transform',
             },
-            0.05,
+            0.03,
           )
 
           if (tierOne.length > 0) {
@@ -84,10 +81,10 @@ export function useReveal() {
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.7,
+                duration: 0.45,
                 clearProps: 'transform',
               },
-              0.12,
+              0.06,
             )
           }
 
@@ -97,17 +94,17 @@ export function useReveal() {
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.78,
+                duration: 0.5,
                 clearProps: 'transform',
               },
-              0.22,
+              0.12,
             )
           }
         }
 
         const st = ScrollTrigger.create({
           trigger: section,
-          start: 'top 82%',
+          start: 'top 92%',
           once: true,
           onEnter: reveal,
           onEnterBack: reveal,

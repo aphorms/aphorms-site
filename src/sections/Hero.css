@@ -95,6 +95,7 @@
   max-width: 940px;
   margin: 0 auto;
   text-align: center;
+  text-wrap: balance;
   font-weight: 400;
 }
 
